@@ -1,0 +1,425 @@
+name: 'Expense Management'
+description: |-
+
+  APIs for managing expenses
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/expenses
+    metadata:
+      custom: []
+      groupName: 'Expense Management'
+      groupDescription: |-
+
+        APIs for managing expenses
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Get all expenses'
+      description: 'Retrieve a paginated list of all expenses with optional filters.'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      category:
+        custom: []
+        name: category
+        description: 'Optional category filter.'
+        required: false
+        example: travel
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      start_date:
+        custom: []
+        name: start_date
+        description: 'date Optional start date for filter (YYYY-MM-DD).'
+        required: false
+        example: '2025-01-01'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      end_date:
+        custom: []
+        name: end_date
+        description: 'date Optional end date for filter (YYYY-MM-DD).'
+        required: false
+        example: '2025-12-31'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      category: travel
+      start_date: '2025-01-01'
+      end_date: '2025-12-31'
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+           "data": [
+             {
+               "id": "uuid",
+               "title": "Team Lunch",
+               "amount": 250.00,
+               "category": "food",
+               "expense_date": "2025-10-25",
+               "notes": "Client meeting"
+             }
+           ]
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/expenses
+    metadata:
+      custom: []
+      groupName: 'Expense Management'
+      groupDescription: |-
+
+        APIs for managing expenses
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Create a new expense'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      title:
+        custom: []
+        name: title
+        description: 'The title of the expense.'
+        required: true
+        example: 'Flight to Dubai'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      amount:
+        custom: []
+        name: amount
+        description: 'The amount of the expense.'
+        required: true
+        example: '450.50'
+        type: decimal
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      category:
+        custom: []
+        name: category
+        description: 'The category (enum).'
+        required: true
+        example: travel
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      expense_date:
+        custom: []
+        name: expense_date
+        description: 'The date of the expense.'
+        required: true
+        example: '2025-10-26'
+        type: date
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      notes:
+        custom: []
+        name: notes
+        description: 'optional Any notes about the expense.'
+        required: false
+        example: 'Business trip'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      title: 'Flight to Dubai'
+      amount: '450.50'
+      category: travel
+      expense_date: '2025-10-26'
+      notes: 'Business trip'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 201
+        content: |-
+          {
+
+               "id": "uuid",
+               "title": "Flight to Dubai",
+               "amount": 450.50,
+               "category": "travel",
+               "expense_date": "2025-10-26",
+               "notes": "Business trip"
+
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/expenses/{id}'
+    metadata:
+      custom: []
+      groupName: 'Expense Management'
+      groupDescription: |-
+
+        APIs for managing expenses
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Show an expense'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The UUID of the expense.'
+        required: true
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 550e8400-e29b-41d4-a716-446655440000
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 404
+        content: '{"message":"Not Found"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/expenses/{id}'
+    metadata:
+      custom: []
+      groupName: 'Expense Management'
+      groupDescription: |-
+
+        APIs for managing expenses
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update an expense'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'Expense UUID.'
+        required: true
+        example: consequatur
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: consequatur
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      title:
+        custom: []
+        name: title
+        description: optional
+        required: false
+        example: consequatur
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      amount:
+        custom: []
+        name: amount
+        description: optional
+        required: false
+        example: consequatur
+        type: decimal
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      category:
+        custom: []
+        name: category
+        description: optional
+        required: false
+        example: consequatur
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      expense_date:
+        custom: []
+        name: expense_date
+        description: optional
+        required: false
+        example: consequatur
+        type: date
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      notes:
+        custom: []
+        name: notes
+        description: optional
+        required: false
+        example: consequatur
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      title: consequatur
+      amount: consequatur
+      category: consequatur
+      expense_date: consequatur
+      notes: consequatur
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+           "data": {
+               "id": "uuid",
+               "title": "Updated Title",
+               "amount": 500.00,
+               "category": "travel"
+           }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/expenses/{id}'
+    metadata:
+      custom: []
+      groupName: 'Expense Management'
+      groupDescription: |-
+
+        APIs for managing expenses
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Delete an expense'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'Expense UUID.'
+        required: true
+        example: consequatur
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: consequatur
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 204
+        content: '{}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
