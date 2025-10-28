@@ -46,7 +46,7 @@ It allows creating, listing, updating, and deleting expenses, and demonstrates *
 1. **Clone repository**
 
    ```bash
-   git clone https://github.com/your-username/expenses-module.git
+   git clone https://github.com/gagandeepLamba/expenses-module.git
    cd expenses-module
    ```
 
@@ -82,7 +82,6 @@ It allows creating, listing, updating, and deleting expenses, and demonstrates *
 ## API Endpoints
 
 | Method   | Endpoint             | Description                          |
-| -------- | -------------------- | ------------------------------------ |
 | `GET`    | `/api/expenses`      | List all expenses (supports filters) |
 | `POST`   | `/api/expenses`      | Create a new expense                 |
 | `GET`    | `/api/expenses/{id}` | View expense details                 |
@@ -97,6 +96,8 @@ It allows creating, listing, updating, and deleting expenses, and demonstrates *
 ---
 
 ## Example Request
+URL will be available at:
+ `http://localhost:8000`
 
 ```bash
 POST /api/expenses
